@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada — SamuLauncher</title>
+  <meta name="description" content="A página que você procura não existe. Volte para a página inicial do SamuLauncher.">
+  <meta name="theme-color" content="#050607">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/samulauncher-site/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/samulauncher-site/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/samulauncher-site/assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/samulauncher-site/assets/css/styles.css">
+  <style>
+    .notfound {
+      display: grid;
+      place-items: center;
+      min-height: calc(100vh - var(--header-h));
+      padding: 64px 0;
+      text-align: center;
+    }
+    .notfound__code {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 18vw, 9rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      background: linear-gradient(180deg, #a8f45e, #4fbf12 70%, rgba(124, 226, 46, 0.25));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .notfound h1 { margin-top: 10px; font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+    .notfound p { margin: 14px auto 0; max-width: 46ch; color: var(--muted); }
+    .notfound .btn { margin-top: 28px; }
+    .notfound img { width: 96px; margin: 0 auto 24px; border-radius: 24px; }
+  </style>
+</head>
+<body>
+  <div class="bg-art" aria-hidden="true">
+    <div class="bg-art__glow bg-art__glow--green"></div>
+    <div class="bg-art__glow bg-art__glow--purple"></div>
+    <div class="bg-art__grid"></div>
+    <div class="bg-art__grain"></div>
+  </div>
+
+  <header class="site-header is-stuck">
+    <div class="container header__inner">
+      <a class="brand" href="/samulauncher-site/">
+        <img src="/samulauncher-site/assets/img/logo-112.png" alt="" width="34" height="34">
+        <span>SamuLauncher<small>Minecraft Launcher</small></span>
+      </a>
+      <div class="header__actions" style="margin-left:auto">
+        <a class="btn btn--primary btn--sm" href="/samulauncher-site/#download">Baixar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container notfound">
+    <div>
+      <img src="/samulauncher-site/assets/img/logo-640.webp" alt="" width="96" height="96">
+      <p class="notfound__code">404</p>
+      <h1>Esse bloco não existe.</h1>
+      <p>A página que você tentou abrir não foi encontrada. Que tal voltar para o início e baixar o launcher?</p>
+      <a class="btn btn--primary" href="/samulauncher-site/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        Voltar para o início
+      </a>
+    </div>
+  </main>
+</body>
+</html>
