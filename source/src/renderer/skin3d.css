@@ -1,0 +1,304 @@
+/* ===== 3D Skin preview (in-page frame) ===== */
+.skin-preview-wrap { min-width: 180px; }
+.skin-preview-frame-3d {
+  position: relative;
+  width: 180px;
+  min-height: 260px;
+  background: radial-gradient(ellipse 90% 60% at 50% 18%, rgba(120,170,255,0.16), transparent 60%),
+              linear-gradient(180deg, #101a28 0%, #0b121b 60%, #0a1018 100%);
+  border: 1px solid rgba(120,170,255,0.18);
+  border-radius: 16px;
+  padding: 10px 10px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.skin-preview-frame-3d:hover {
+  transform: translateY(-2px);
+  border-color: rgba(120,200,255,0.42);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.38), 0 0 0 1px rgba(120,200,255,0.12), 0 0 36px rgba(80,150,255,0.10);
+}
+.skin-preview-frame-3d:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.skin-3d-canvas {
+  display: block;
+  width: 160px;
+  height: 240px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.45));
+}
+.skin-3d-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: #cfe6ff;
+  background: rgba(40, 90, 160, 0.42);
+  border: 1px solid rgba(120,180,255,0.28);
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+.skin-3d-hint {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 7px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #c9d9ea;
+  text-align: center;
+  background: rgba(10, 16, 24, 0.72);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+.skin-preview-frame-3d:hover .skin-3d-hint,
+.skin-preview-frame-3d:focus-visible .skin-3d-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== 3D Skin modal ===== */
+.skin3d-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.skin3d-modal.open {
+  display: flex;
+}
+.skin3d-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 14, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.skin3d-dialog {
+  position: relative;
+  width: min(860px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  background: linear-gradient(180deg, #141e2c 0%, #101824 100%);
+  border: 1px solid rgba(120,170,255,0.16);
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04);
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: skin3d-pop 160ms ease-out;
+}
+@keyframes skin3d-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.skin3d-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.skin3d-title-wrap { min-width: 0; }
+.skin3d-sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.skin3d-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.skin3d-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  color: #d7e6f7;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, transform 80ms ease;
+}
+.skin3d-btn:hover {
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(120,180,255,0.28);
+}
+.skin3d-btn:active { transform: translateY(1px); }
+.skin3d-close { font-size: 15px; line-height: 1; }
+
+.skin3d-stage {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  background: radial-gradient(ellipse 70% 45% at 50% 22%, rgba(90,150,255,0.18), transparent 62%),
+              radial-gradient(ellipse 60% 30% at 50% 85%, rgba(60,200,120,0.10), transparent 60%),
+              linear-gradient(180deg, #0d1622 0%, #0a111a 55%, #0c1412 100%);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.skin3d-stage.dragging { cursor: grabbing; }
+.skin3d-stage canvas {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: 520px;
+  max-height: min(62vh, 560px);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 18px 24px rgba(0,0,0,0.5));
+}
+.skin3d-loading {
+  position: absolute;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #cfe0f2;
+  background: rgba(10,16,24,0.8);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+.skin3d-footer {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+.skin3d-hintbar { opacity: 0.9; }
+
+@media (max-width: 720px) {
+  .skin3d-dialog { padding: 16px; }
+  .skin3d-stage { min-height: 340px; }
+  .skin3d-stage canvas { height: min(58vw, 420px); }
+  .skin3d-actions { gap: 6px; }
+  .skin3d-btn { min-width: 34px; height: 34px; padding: 0 10px; }
+}
+/* modal canvas compatibility (SK-like layout) */
+.skin3d-dialog-body {
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 420px;
+  position: relative;
+}
+.skin3d-dialog-body::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(420px, 78%);
+  height: min(420px, 78%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(100,155,215,0.20), rgba(100,155,215,0.05) 55%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.skin3d-dialog-body canvas { position: relative; z-index: 1; }
+.skin3d-dialog-body canvas,
+.skin3d-modal-canvas,
+#skin-3d-canvas-large {
+  display: block;
+  width: min(100%, 520px);
+  height: min(62vh, 560px);
+  max-width: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 18px 24px rgba(0,0,0,0.5));
+}
+
+/* ===== dialog header / layout fixes ===== */
+.skin3d-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.skin3d-dialog-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #f2f7fa;
+}
+.skin3d-dialog-sub { margin-top: 4px; }
+.skin3d-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.skin3d-dialog-actions .btn-secondary { color: #e6eff5; }
+.skin3d-name {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skin3d-dialog-body { overflow: hidden; }
+
+/* preview mode: only one of canvas / 2D image is visible */
+#skin-preview-frame { cursor: pointer; }
+#skin-preview-frame.mode-2d .skin-3d-canvas { display: none !important; }
+#skin-preview-frame.mode-2d .skin-3d-badge { display: none; }
+#skin-preview-frame.mode-3d .skin-preview-fallback { display: none !important; }
+.skin-preview-placeholder {
+  max-width: 220px;
+  padding: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: #9db2c4;
+  border: 1px dashed rgba(120,170,255,0.22);
+  border-radius: 12px;
+  background: rgba(10,16,24,0.35);
+}
+
+/* skins page grid */
+.skins-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+.skins-layout > .panel { min-width: 0; }
+.skins-layout .panel-span-2 { grid-column: 1 / -1; }
+@media (max-width: 1000px) {
+  .skins-layout { grid-template-columns: 1fr; }
+}
+
+

@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: blob: https://mc-heads.net https://textures.minecraft.net https://cdn.modrinth.com https://media.forgecdn.net; connect-src 'self' https://mc-heads.net https://textures.minecraft.net https://launchercontent.mojang.com https://launchermeta.mojang.com https://piston-meta.mojang.com https://api.mojang.com https://sessionserver.mojang.com https://login.microsoftonline.com https://user.auth.xboxlive.com https://xsts.auth.xboxlive.com https://api.minecraftservices.com https://*.microsoftonline.com https://*.xboxlive.com https://*.minecraftservices.com https://maven.fabricmc.net https://meta.fabricmc.net https://maven.neoforged.net https://maven.minecraftforge.net https://meta.quiltmc.org https://libraries.minecraft.net https://resources.download.minecraft.net; script-src 'self' 'unsafe-inline';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SamuLauncher</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('samu-theme');
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      const savedPerf = localStorage.getItem('samu-perf');
+      if (savedPerf === 'low') {
+        document.documentElement.dataset.perf = 'low';
+      } else if (savedPerf === 'off') {
+        document.documentElement.dataset.perf = 'high';
+      } else if ((navigator.hardwareConcurrency || 8) <= 4) {
+        // Heurística inicial para PCs fracos, antes do modo configurado carregar.
+        document.documentElement.dataset.perf = 'low';
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="skin3d.css" />
+</head>
+<body>
+  <div class="bg-art" aria-hidden="true">
+    <div class="bg-wallpaper"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-orb orb-c"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="app" id="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark-wrap">
+          <img class="brand-logo" src="assets/logo-small.png" alt="SamuLauncher" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="brand-mark-fallback" style="display:none;">S</div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name-row">
+            <span class="brand-name">SamuLauncher</span>
+            <span class="brand-tag">Java</span>
+          </div>
+          <span class="brand-sub">Minecraft Launcher</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Biblioteca</div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="home" title="In&iacute;cio" aria-label="In&iacute;cio">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          </span>
+          <span class="nav-label">In&iacute;cio</span>
+        </button>
+        <button class="nav-btn" data-tab="versions" title="Inst&acirc;ncias" aria-label="Inst&acirc;ncias">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11L12 2Z"/><path d="m12 2 0 20"/><path d="m4 6.5 8 4.5 8-4.5"/></svg>
+          </span>
+          <span class="nav-label">Inst&acirc;ncias</span>
+        </button>
+        <button class="nav-btn" data-tab="mods" title="Mods" aria-label="Mods">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+          </span>
+          <span class="nav-label">Mods</span>
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Conta</div>
+      <nav class="nav">
+        <button class="nav-btn" data-tab="accounts" title="Contas" aria-label="Contas">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <span class="nav-label">Contas</span>
+        </button>
+        <button class="nav-btn" data-tab="skins" title="Skins" aria-label="Skins">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 3 5.5 4.5 10 7 9v12h10V9l2.5 1L21 5.5 16 3a4 4 0 0 1-8 0Z"/></svg>
+          </span>
+          <span class="nav-label">Skins</span>
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Sistema</div>
+      <nav class="nav">
+        <button class="nav-btn" data-tab="settings" title="Configura&ccedil;&otilde;es" aria-label="Configura&ccedil;&otilde;es">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2.1-.23l-.13-.13a2 2 0 0 0-2.83 0l-.31.31a2 2 0 0 0 0 2.83l.13.13a2 2 0 0 1 .23 2.1l-.09.15a2 2 0 0 1-1.74 1H2a2 2 0 0 0-2 2v.44a2 2 0 0 0 2 2h.18a2 2 0 0 1 1.74 1l.09.15a2 2 0 0 1-.23 2.1l-.13.13a2 2 0 0 0 0 2.83l.31.31a2 2 0 0 0 2.83 0l.13-.13a2 2 0 0 1 2.1-.23l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2.1.23l.13.13a2 2 0 0 0 2.83 0l.31-.31a2 2 0 0 0 0-2.83l-.13-.13a2 2 0 0 1-.23-2.1l.09-.15a2 2 0 0 1 1.74-1H22a2 2 0 0 0 2-2v-.44a2 2 0 0 0-2-2h-.18a2 2 0 0 1-1.74-1l-.09-.15a2 2 0 0 1 .23-2.1l.13-.13a2 2 0 0 0 0-2.83l-.31-.31a2 2 0 0 0-2.83 0l-.13.13a2 2 0 0 1-2.1.23l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="nav-label">Configura&ccedil;&otilde;es</span>
+        </button>
+        <button class="nav-btn" data-tab="console" title="Console" aria-label="Console">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+          </span>
+          <span class="nav-label">Console</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Status</div>
+        <div class="sidebar-status">
+          <span class="dot" id="status-dot"></span>
+          <span class="sidebar-status-text" id="status-text">Pronto</span>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <span id="sidebar-version-label">SamuLauncher</span>
+        <span class="muted">&bull;</span>
+        <span class="muted">Java Edition</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="content" class="main">
+      <!-- HOME -->
+      <section id="tab-home" class="tab active">
+        <div class="home-hero">
+          <div class="home-hero-copy">
+            <p class="eyebrow">Launcher oficial do servidor</p>
+            <h1 class="hero-title">Pronto para <span class="hero-accent">jogar</span></h1>
+            <p class="hero-sub">Entre no mundo, gerencie vers&otilde;es e mantenha tudo pronto em um s&oacute; lugar.</p>
+            <div class="hero-meta">
+              <span class="meta-pill"><span class="meta-pill-dot"></span>Java Edition</span>
+              <span class="meta-pill">Mod loaders prontos</span>
+              <span class="meta-pill">Skins 3D</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-main">
+            <div class="panel panel-play">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">Jogar</p>
+                  <h2 class="panel-title">Iniciar Minecraft</h2>
+                  <p class="muted">Escolha a vers&atilde;o e a conta. O resto a gente resolve.</p>
+                </div>
+                <div class="panel-header-badge">
+                  <span class="dot ok"></span>
+                  <span id="home-hello" class="muted small">Pronto para iniciar</span>
+                </div>
+              </div>
+
+              <div class="play-form">
+                <div class="play-row">
+                  <label class="field">
+                    <span class="field-label">Vers&atilde;o</span>
+                    <select id="launch-version" class="select">
+                      <option value="">Carregando...</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span class="field-label">Conta</span>
+                    <select id="launch-account" class="select">
+                      <option value="">Sem conta &mdash; crie uma</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="play-row play-row-options">
+                  <label class="check">
+                    <input type="checkbox" id="launch-fullscreen" />
+                    <span class="check-ui"></span>
+                    <span class="check-label">Tela cheia</span>
+                  </label>
+
+                  <label class="field field-server">
+                    <span class="field-label">Servidor <span class="muted">(opcional)</span></span>
+                    <input id="launch-server" class="input" placeholder="ex: jogar.servidor.com" />
+                  </label>
+                </div>
+
+                <div class="muted small game-state" id="game-state" style="margin:0 0 8px 2px;">Nenhum jogo rodando</div>
+                <div class="play-actions">
+                  <button id="btn-play" class="btn-play">
+                    <span class="btn-play-icon">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
+                    </span>
+                    <span class="btn-play-text">JOGAR</span>
+                  </button>
+                  <button id="btn-stop-game" class="btn-secondary btn-stop-home" type="button" title="Parar o jogo" disabled>
+                    <span>Parar</span>
+                  </button>
+                  <div class="play-hint muted small">Dica: instale uma vers&atilde;o na aba <strong>Inst&acirc;ncias</strong>.</div>
+                </div>
+
+                <div id="launch-progress" class="progress-wrap hidden">
+                  <div class="progress-meta">
+                    <span id="progress-label">Preparando...</span>
+                    <span id="progress-pct">0%</span>
+                  </div>
+                  <span id="progress-text" class="sr-only" aria-hidden="true">Preparando...</span>
+                  <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header panel-header-row">
+                <div>
+                  <p class="panel-kicker">Atalhos</p>
+                  <h3 class="panel-title">Acesso r&aacute;pido</h3>
+                </div>
+              </div>
+              <div class="shortcut-grid">
+                <button class="shortcut-tile" type="button" onclick="document.querySelector('[data-tab=versions]').click()">
+                  <span class="shortcut-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11L12 2Z"/><path d="m12 2 0 20"/><path d="m4 6.5 8 4.5 8-4.5"/></svg>
+                  </span>
+                  <span class="shortcut-label">Inst&acirc;ncias</span>
+                  <span class="shortcut-sub muted tiny">Instalar e gerenciar vers&otilde;es</span>
+                </button>
+                <button class="shortcut-tile" type="button" onclick="document.querySelector('[data-tab=accounts]').click()">
+                  <span class="shortcut-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <span class="shortcut-label">Contas</span>
+                  <span class="shortcut-sub muted tiny">Offline e Microsoft</span>
+                </button>
+                <button class="shortcut-tile" type="button" onclick="document.querySelector('[data-tab=skins]').click()">
+                  <span class="shortcut-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 3 5.5 4.5 10 7 9v12h10V9l2.5 1L21 5.5 16 3a4 4 0 0 1-8 0Z"/></svg>
+                  </span>
+                  <span class="shortcut-label">Skins</span>
+                  <span class="shortcut-sub muted tiny">Preview 3D integrado</span>
+                </button>
+                <button class="shortcut-tile" type="button" onclick="document.querySelector('[data-tab=settings]').click()">
+                  <span class="shortcut-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1l-.3-2.6H9.4L9 6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L5 11a7 7 0 0 0 0 2l-2.1 1.6 2 3.4 2.4-1c.5.4 1.1.8 1.7 1l.4 2.6h5.2l.3-2.6c.6-.2 1.2-.6 1.7-1l2.4 1 2-3.4L19 13c.1-.3.1-.7.1-1Z"/></svg>
+                  </span>
+                  <span class="shortcut-label">Ajustes</span>
+                  <span class="shortcut-sub muted tiny">RAM, Java e pastas</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="home-side">
+            <div class="panel panel-spotlight">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">Novidades</p>
+                  <h3 class="panel-title">SamuLauncher</h3>
+                </div>
+                <span class="badge-live">Ativo</span>
+              </div>
+              <div class="spotlight-points">
+                <span><b>&#10003;</b> Vers&otilde;es e mod loaders</span>
+                <span><b>&#10003;</b> Contas e skins 3D</span>
+                <span><b>&#10003;</b> Java baixado sozinho</span>
+              </div>
+              <p class="spotlight-text">Launcher leve, bonito e feito para entrar no jogo sem dor de cabe&ccedil;a. Instale vers&otilde;es, gerencie contas e personalize sua skin.</p>
+              <div class="spotlight-tags">
+                <span class="tag">Fabric</span>
+                <span class="tag">Forge</span>
+                <span class="tag">NeoForge</span>
+                <span class="tag">Quilt</span>
+              </div>
+            </div>
+
+            <div class="panel panel-tip">
+              <div class="tip-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m4.9 4.9 2.8 2.8"/><path d="M2 12h4"/><path d="m4.9 19.1 2.8-2.8"/><path d="M12 22v-4"/><path d="m19.1 19.1-2.8-2.8"/><path d="M22 12h-4"/><path d="m19.1 4.9-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div>
+                <div class="tip-title">Dica r&aacute;pida</div>
+                <p class="tip-text">Use o console para acompanhar o download e a inicializa&ccedil;&atilde;o do jogo em tempo real.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VERSIONS -->
+      <section id="tab-versions" class="tab">
+        <div class="page-header page-header-row">
+          <div>
+            <p class="eyebrow">Biblioteca</p>
+            <h1 class="page-title">Inst&acirc;ncias</h1>
+            <p class="muted">Crie inst&acirc;ncias com a vers&atilde;o e o mod loader que quiser.</p>
+          </div>
+          <div class="page-header-actions">
+            <button id="btn-new-instance" class="btn-primary" type="button">+ Nova inst&acirc;ncia</button>
+            <button id="btn-remote-refresh" class="btn-secondary" type="button">Atualizar lista</button>
+          </div>
+        </div>
+
+        <div class="panel instances-panel">
+          <div class="panel-header panel-header-row">
+            <div>
+              <h3 class="panel-title">Minhas inst&acirc;ncias</h3>
+              <p class="muted tiny">Cada inst&acirc;ncia tem sua pr&oacute;pria pasta de saves, mods e configura&ccedil;&otilde;es.</p>
+            </div>
+            <span id="instance-count" class="badge">0</span>
+          </div>
+          <div id="instance-grid" class="instance-grid">
+            <div class="instance-empty">
+              <div class="instance-empty-icon">📦</div>
+              <div>
+                <div class="instance-empty-title">Nenhuma inst&acirc;ncia ainda</div>
+                <p class="muted small">Crie uma para escolher a vers&atilde;o do Minecraft e o mod loader.</p>
+              </div>
+              <button id="btn-empty-new-instance" class="btn-secondary" type="button">Criar primeira inst&acirc;ncia</button>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header panel-header-row">
+            <div>
+              <h3 class="panel-title">Vers&otilde;es instaladas</h3>
+              <p class="muted tiny">Arquivos base usados pelas inst&acirc;ncias. Prontos para jogar.</p>
+            </div>
+          </div>
+          <div id="local-list" class="version-list version-list-compact">
+            <div class="muted small" style="padding:16px;">Nenhuma vers&atilde;o instalada.</div>
+          </div>
+        </div>
+
+        <div class="versions-layout">
+          <div class="panel">
+            <div class="panel-header panel-header-row">
+              <div>
+                <h3 class="panel-title">Dispon&iacute;veis para instalar</h3>
+                <p class="muted tiny">Releases oficiais do Minecraft.</p>
+              </div>
+            </div>
+            <div class="version-toolbar">
+              <div class="search-wrap list-search" style="min-width:220px;max-width:320px;">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="version-filter" class="input search-input" type="text" placeholder="Filtrar versões..." />
+              </div>
+            </div>
+            <div id="remote-list" class="version-list">
+              <div class="muted small" style="padding:16px;">Carregando vers&otilde;es...</div>
+            </div>
+          </div>
+
+          <div class="versions-side">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Mod Loader</h3>
+                  <p class="muted tiny">Instale um loader para usar em uma inst&acirc;ncia.</p>
+                </div>
+              </div>
+              <div class="loader-form">
+                <label class="field">
+                  <span class="field-label">Loader</span>
+                  <select id="loader-type" class="select">
+                    <option value="fabric">Fabric</option>
+                    <option value="forge">Forge</option>
+                    <option value="neoforge">NeoForge</option>
+                    <option value="quilt">Quilt</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Vers&atilde;o do Minecraft</span>
+                  <select id="loader-game" class="select">
+                    <option value="">Carregando...</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Vers&atilde;o do loader</span>
+                  <select id="loader-version" class="select">
+                    <option value="">Selecione...</option>
+                  </select>
+                </label>
+                <button id="btn-install-loader" class="btn-primary" type="button">Instalar loader</button>
+                <div id="loader-status" class="muted tiny loader-status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODS -->
+      <section id="tab-mods" class="tab">
+        <div class="page-header page-header-row">
+          <div>
+            <p class="eyebrow">Conte&uacute;do</p>
+            <h1 class="page-title">Mods</h1>
+            <p class="muted">Explore o Modrinth e o CurseForge e instale direto na sua inst&acirc;ncia.</p>
+          </div>
+          <div class="page-header-actions">
+            <button id="btn-mods-open-dir" class="btn-secondary" type="button" title="Abrir a pasta de mods da instância escolhida">Abrir pasta de mods</button>
+            <button id="btn-mods-refresh" class="btn-secondary" type="button">Atualizar</button>
+          </div>
+        </div>
+
+        <div class="panel mods-toolbar-panel">
+          <div class="mods-toolbar">
+            <label class="field mods-instance-field">
+              <span class="field-label">Inst&acirc;ncia</span>
+              <select id="mods-instance" class="select">
+                <option value="">Carregando...</option>
+              </select>
+            </label>
+            <label class="field mods-search-field">
+              <span class="field-label">Buscar</span>
+              <input id="mods-search" class="input" type="search" maxlength="80" placeholder="Ex.: JEI, Create, shaders..." autocomplete="off" spellcheck="false" />
+            </label>
+            <label class="field mods-sort-field">
+              <span class="field-label">Ordenar</span>
+              <select id="mods-sort" class="select">
+                <option value="relevance">Relev&acirc;ncia</option>
+                <option value="downloads">Downloads</option>
+                <option value="updated">Atualizados</option>
+                <option value="newest">Novos</option>
+              </select>
+            </label>
+          </div>
+          <div class="mods-filter-row">
+            <div class="mods-segmented" role="group" aria-label="Fonte de mods">
+              <button type="button" class="mods-source active" data-mods-source="modrinth" aria-pressed="true">Modrinth</button>
+              <button type="button" class="mods-source" data-mods-source="curseforge" aria-pressed="false">CurseForge</button>
+            </div>
+            <div class="mods-chips" role="group" aria-label="Tipo de conte&uacute;do">
+              <button type="button" class="mods-type-chip active" data-mods-type="mod" aria-pressed="true">Mods</button>
+              <button type="button" class="mods-type-chip" data-mods-type="modpack" aria-pressed="false">Modpacks</button>
+              <button type="button" class="mods-type-chip" data-mods-type="resourcepack" aria-pressed="false">Resource packs</button>
+              <button type="button" class="mods-type-chip" data-mods-type="shader" aria-pressed="false">Shaders</button>
+            </div>
+            <span id="mods-filter-hint" class="muted tiny mods-filter-hint"></span>
+          </div>
+          <p class="muted tiny mods-source-note">Modrinth usa a API oficial. CurseForge usa o proxy p&uacute;blico api.curse.tools, sem chave.</p>
+        </div>
+
+        <div class="mods-layout">
+          <div class="panel mods-results-panel">
+            <div class="panel-header panel-header-row">
+              <div>
+                <h3 class="panel-title">Explorar</h3>
+                <p id="mods-result-info" class="muted tiny">Escolha uma inst&acirc;ncia e busque um mod.</p>
+              </div>
+              <span id="mods-source-badge" class="badge">Modrinth</span>
+            </div>
+            <div id="mods-results" class="mods-results" aria-live="polite">
+              <div class="mods-empty"><span class="mods-empty-icon">&#128230;</span><div><div class="mods-empty-title">Pronto para explorar</div><div class="muted small">Os resultados aparecem aqui.</div></div></div>
+            </div>
+            <div class="mods-results-foot">
+              <button id="btn-mods-more" class="btn-secondary hidden" type="button">Carregar mais</button>
+            </div>
+          </div>
+
+          <aside class="mods-side">
+            <div class="panel mods-jobs-panel">
+              <div class="panel-header panel-header-row">
+                <div>
+                  <h3 class="panel-title">Downloads</h3>
+                  <p class="muted tiny">Roda em segundo plano, sem travar a interface.</p>
+                </div>
+                <span id="mods-jobs-count" class="badge">0</span>
+              </div>
+              <div id="mods-jobs" class="mods-jobs">
+                <div class="muted small">Nenhum download ativo.</div>
+              </div>
+            </div>
+
+            <div class="panel mods-installed-panel">
+              <div class="panel-header panel-header-row">
+                <div>
+                  <h3 class="panel-title">Na inst&acirc;ncia</h3>
+                  <p id="mods-installed-sub" class="muted tiny">Selecione uma inst&acirc;ncia.</p>
+                </div>
+                <span id="mods-installed-count" class="badge">0</span>
+              </div>
+              <div id="mods-installed" class="mods-installed">
+                <div class="muted small">&mdash;</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ACCOUNTS -->
+      <section id="tab-accounts" class="tab">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">Conta</p>
+            <h1 class="page-title">Contas</h1>
+            <p class="muted">Gerencie suas contas offline.</p>
+          </div>
+        </div>
+
+        <div class="accounts-layout">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Adicionar conta offline</h3>
+                <p class="muted tiny">Para jogar sem login Microsoft.</p>
+              </div>
+            </div>
+            <div class="account-add-form">
+              <label class="field">
+                <span class="field-label">Nome do jogador</span>
+                <input id="new-account-name" class="input" placeholder="Seu nick" maxlength="16" />
+              </label>
+              <div class="account-add-actions">
+                <button id="btn-add-account" class="btn-primary" type="button">Adicionar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Microsoft</h3>
+                <p class="muted tiny">Login online ainda n&atilde;o dispon&iacute;vel nesta vers&atilde;o.</p>
+              </div>
+            </div>
+            <div class="ms-login-box">
+              <p class="muted small">Por enquanto, use uma conta offline. O login Microsoft ser&aacute; adicionado em uma pr&oacute;xima vers&atilde;o.</p>
+              <button id="btn-ms-login" class="btn-secondary btn-ms" type="button">
+                <span class="ms-icon" aria-hidden="true">
+                  <svg viewBox="0 0 21 21" fill="none"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>
+                </span>
+                <span>Entrar com Microsoft</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel panel-span-2">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Suas contas</h3>
+                <p class="muted tiny">Clique em uma conta para ativar. A conta ativa &eacute; usada no In&iacute;cio.</p>
+              </div>
+            </div>
+            <div id="account-list" class="account-list">
+              <div class="muted small" style="padding:16px;">Nenhuma conta criada.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKINS -->
+      <section id="tab-skins" class="tab">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">Personaliza&ccedil;&atilde;o</p>
+            <h1 class="page-title">Skins</h1>
+            <p class="muted">Gerencie e visualize sua skin com preview 3D.</p>
+          </div>
+        </div>
+
+        <div class="skins-layout">
+          <div class="panel panel-skin-preview">
+            <div class="panel-header panel-header-row">
+              <div>
+                <h3 class="panel-title">Preview</h3>
+                <p class="muted tiny">Conta ativa: <strong id="current-username">Nenhuma</strong></p>
+              </div>
+              <div class="skin-preview-actions">
+                <button id="btn-rotate-skin" class="btn-secondary btn-small btn-icon" type="button" title="Girar automaticamente" aria-label="Girar automaticamente" aria-pressed="false">&#8635;</button>
+                <button id="btn-open-skin3d" class="btn-secondary btn-small" type="button">Tela cheia</button>
+                <button id="btn-refresh-skins" class="btn-secondary btn-small" type="button">Atualizar</button>
+              </div>
+            </div>
+
+            <div class="skin-preview-stage skin-preview-frame-3d" id="skin-preview-frame" role="button" tabindex="0" title="Clique para abrir a skin em 3D">
+              <canvas id="skin-3d-canvas" class="skin-3d-canvas" aria-label="Preview 3D da skin"></canvas>
+              <img id="skin-preview" class="skin-preview-fallback" alt="Preview da skin" style="display:none;" />
+              <div id="skin-preview-placeholder" class="skin-preview-placeholder">Envie um PNG ou escolha uma skin salva para ver o preview.</div>
+              <div class="skin-3d-badge">3D</div>
+              <div class="skin-3d-hint">Clique para abrir o preview 3D</div>
+            </div>
+            <div id="skin-preview-caption" class="skin-preview-caption muted small">Carregando preview...</div>
+            <div id="skin-preview-status" class="skin-preview-status muted tiny" aria-live="polite"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Aplicar skin</h3>
+                <p class="muted tiny">Defina um nick e envie um arquivo PNG.</p>
+              </div>
+            </div>
+            <div class="skin-form">
+              <label class="field">
+                <span class="field-label">Nome do jogador</span>
+                <input id="skin-username" class="input" placeholder="Nick da conta" />
+              </label>
+              <label class="field">
+                <span class="field-label">Arquivo da skin (.png)</span>
+                <input id="skin-file" class="input input-file" type="file" accept=".png,image/png" />
+              </label>
+              <div class="skin-form-actions">
+                <button id="btn-save-skin" class="btn-primary" type="button">Salvar skin</button>
+              </div>
+              <p class="muted tiny">Salve o PNG e use <strong>Aplicar</strong> na lista para definir a skin da conta ativa.</p>
+            </div>
+          </div>
+
+          <div class="panel panel-span-2">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Skins</h3>
+                <p class="muted tiny">A skin oficial do launcher e suas skins locais.</p>
+              </div>
+            </div>
+            <div class="skin-group">
+              <p class="skin-group-title">Oficiais do launcher</p>
+              <div id="official-skin-list" class="skin-list"></div>
+            </div>
+            <div class="skin-group">
+              <p class="skin-group-title">Suas skins</p>
+              <div id="skin-list" class="skin-list">
+                <div class="muted small" style="padding:16px;">Nenhuma skin salva.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="tab">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">Sistema</p>
+            <h1 class="page-title">Configura&ccedil;&otilde;es</h1>
+            <p class="muted">Ajustes de apar&ecirc;ncia, mem&oacute;ria, Java, janela e pastas.</p>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <div class="panel panel-span-2">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Apar&ecirc;ncia</h3>
+                <p class="muted tiny">Escolha o tema do launcher: destaque, fundo e pain&eacute;is mudam na hora.</p>
+              </div>
+              <span id="theme-label" class="badge theme-current-label">Esmeralda</span>
+            </div>
+            <div id="theme-picker" class="theme-picker" role="group" aria-label="Tema do launcher">
+              <button class="theme-option active" type="button" data-theme-choice="esmeralda" aria-pressed="true">
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <span class="theme-option-info">
+                  <span class="theme-option-name">Esmeralda</span>
+                  <span class="theme-option-sub">Verde cl&aacute;ssico</span>
+                </span>
+              </button>
+              <button class="theme-option" type="button" data-theme-choice="ametista" aria-pressed="false">
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <span class="theme-option-info">
+                  <span class="theme-option-name">Ametista</span>
+                  <span class="theme-option-sub">Roxo vibrante</span>
+                </span>
+              </button>
+              <button class="theme-option" type="button" data-theme-choice="oceano" aria-pressed="false">
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <span class="theme-option-info">
+                  <span class="theme-option-name">Oceano</span>
+                  <span class="theme-option-sub">Azul profundo</span>
+                </span>
+              </button>
+              <button class="theme-option" type="button" data-theme-choice="sakura" aria-pressed="false">
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <span class="theme-option-info">
+                  <span class="theme-option-name">Sakura</span>
+                  <span class="theme-option-sub">Rosa suave</span>
+                </span>
+              </button>
+              <button class="theme-option" type="button" data-theme-choice="ambar" aria-pressed="false">
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <span class="theme-option-info">
+                  <span class="theme-option-name">&Acirc;mbar</span>
+                  <span class="theme-option-sub">Dourado quente</span>
+                </span>
+              </button>
+              <button class="theme-option" type="button" data-theme-choice="nebula" aria-pressed="false">
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <span class="theme-option-info">
+                  <span class="theme-option-name">Nebulosa</span>
+                  <span class="theme-option-sub">Verde com roxo</span>
+                </span>
+              </button>
+            </div>
+            <span id="theme-preview-note" class="theme-preview-note hidden">Pr&eacute;via aplicada. Clique em Salvar configura&ccedil;&otilde;es para manter.</span>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Desempenho</h3>
+                <p class="muted tiny">Mem&oacute;ria, desempenho e argumentos do Java.</p>
+              </div>
+            </div>
+            <div class="settings-form">
+              <div class="field">
+                <label class="field-label" for="set-memory">Mem&oacute;ria (RAM)</label>
+                <div class="memory-row">
+                  <input id="set-memory-range" type="range" min="512" max="16384" step="256" value="2048" class="range" />
+                  <div class="memory-value-wrap">
+                    <input id="set-memory" type="number" min="512" max="16384" step="256" value="2048" class="input input-number" />
+                    <span class="muted small">MB</span>
+                  </div>
+                </div>
+                <div class="ram-info">
+                  <div class="ram-info-text">
+                    <span id="ram-pc-label" class="ram-pc">RAM do PC: detectando...</span>
+                    <span id="ram-rec-label" class="ram-rec">Recomendado: calculando...</span>
+                  </div>
+                  <button type="button" id="btn-use-recommended" class="btn-secondary btn-small" disabled>Usar recomendado</button>
+                </div>
+                <p id="ram-warning" class="ram-warning hidden"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="set-performance">Modo de desempenho</label>
+                <select id="set-performance" class="input">
+                  <option value="auto">Autom&aacute;tico (recomendado)</option>
+                  <option value="on">Sempre leve (mais desempenho)</option>
+                  <option value="off">Efeitos completos</option>
+                </select>
+                <span id="perf-hint" class="field-hint">Detecta PCs fracos e reduz efeitos visuais automaticamente.</span>
+              </div>
+              <label class="field">
+                <span class="field-label">Argumentos JVM extras</span>
+                <input id="set-jvm" class="input" placeholder="-XX:+UseG1GC -Dsun.rmi.dgc.server.gcInterval=2147483646" />
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Janela do jogo</h3>
+                <p class="muted tiny">Resolu&ccedil;&atilde;o e comportamento ao iniciar.</p>
+              </div>
+            </div>
+            <div class="settings-form settings-grid-2">
+              <label class="field">
+                <span class="field-label">Largura</span>
+                <input id="set-width" type="number" min="320" max="7680" step="1" class="input" placeholder="854" />
+              </label>
+              <label class="field">
+                <span class="field-label">Altura</span>
+                <input id="set-height" type="number" min="240" max="4320" step="1" class="input" placeholder="480" />
+              </label>
+              <div class="ram-info resolution-info">
+                <div class="ram-info-text">
+                  <span id="resolution-display-label" class="ram-pc">Monitor: detectando...</span>
+                  <span id="resolution-rec-label" class="ram-rec">Recomendado: calculando...</span>
+                </div>
+                <button type="button" id="btn-use-rec-resolution" class="btn-secondary btn-small" disabled>Usar recomendado</button>
+              </div>
+              <p id="resolution-warning" class="ram-warning hidden"></p>
+              <label class="check settings-check-span">
+                <input type="checkbox" id="set-close" />
+                <span class="check-ui"></span>
+                <span class="check-label">Fechar launcher ao iniciar o jogo</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header panel-header-row">
+              <div>
+                <h3 class="panel-title">Java</h3>
+                <p class="muted tiny">Detec&ccedil;&atilde;o autom&aacute;tica do runtime.</p>
+              </div>
+              <button id="btn-java-refresh" class="btn-secondary btn-small" type="button">Verificar</button>
+            </div>
+            <div class="java-status-box">
+              <div class="java-status-row">
+                <span class="dot" id="java-status"></span>
+                <span id="java-info" class="small">Verificando...</span>
+              </div>
+              <p class="muted tiny">O launcher usa o Java dispon&iacute;vel no sistema quando poss&iacute;vel.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Pastas</h3>
+                <p class="muted tiny">Onde o SamuLauncher guarda dados e vers&otilde;es.</p>
+              </div>
+            </div>
+            <div class="settings-form">
+              <div class="field">
+                <span class="field-label">Pasta de instala&ccedil;&atilde;o</span>
+                <div class="dir-row">
+                  <code id="set-installdir-label" class="dir-path">Carregando...</code>
+                </div>
+                <div class="dir-actions">
+                  <button id="btn-pick-dir" class="btn-secondary btn-small" type="button">Escolher pasta</button>
+                  <button id="btn-reset-dir" class="btn-secondary btn-small" type="button">Restaurar padr&atilde;o</button>
+                  <button id="btn-open-root" class="btn-secondary btn-small" type="button">Abrir raiz</button>
+                  <button id="btn-open-mods" class="btn-secondary btn-small" type="button">Abrir mods</button>
+                </div>
+                <span id="root-path" class="hidden" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel-span-2 settings-save-bar">
+            <div class="settings-save-left">
+              <span class="muted small">O tema &eacute; aplicado na hora; os demais ajustes valem no pr&oacute;ximo lan&ccedil;amento.</span>
+              <span id="settings-saved" class="save-confirm hidden">Salvo!</span>
+            </div>
+            <button id="btn-save-settings" class="btn-primary" type="button">Salvar configura&ccedil;&otilde;es</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONSOLE -->
+      <section id="tab-console" class="tab">
+        <div class="page-header page-header-row">
+          <div>
+            <p class="eyebrow">Sistema</p>
+            <h1 class="page-title">Console</h1>
+            <p class="muted">Logs do launcher e do jogo em tempo real.</p>
+          </div>
+          <div class="page-header-actions">
+            <button id="btn-clear-console" class="btn-secondary" type="button">Limpar</button>
+          </div>
+        </div>
+
+        <div class="panel panel-console">
+          <div class="panel-header panel-header-row">
+            <div>
+              <h3 class="panel-title">Sa&iacute;da</h3>
+              <p class="muted tiny">Eventos, downloads e mensagens do Minecraft.</p>
+            </div>
+            <span class="muted tiny">SamuLauncher</span>
+          </div>
+          <pre id="console-output" class="console-output" aria-live="polite">[SamuLauncher] Console pronto.
+</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- INSTANCE MODAL -->
+  <div id="instance-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="instance-modal-title">
+    <div class="modal-backdrop" data-close-instance></div>
+    <div class="modal-card instance-modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="instance-modal-title" class="modal-title">Nova inst&acirc;ncia</h3>
+          <p class="modal-sub">Escolha o nome, a vers&atilde;o e o mod loader.</p>
+        </div>
+        <button id="btn-close-instance" class="btn-secondary btn-small" type="button" aria-label="Fechar">Fechar</button>
+      </div>
+
+      <div class="instance-form">
+        <label class="field">
+          <span class="field-label">Nome da inst&acirc;ncia</span>
+          <input id="instance-name" class="input" maxlength="40" placeholder="Ex.: Samu2026" autocomplete="off" />
+        </label>
+
+        <div class="field">
+          <span class="field-label">&Iacute;cone</span>
+          <div id="instance-icons" class="instance-icons" role="radiogroup" aria-label="&Iacute;cone da inst&acirc;ncia"></div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Vers&atilde;o do Minecraft</span>
+          <select id="instance-version" class="select">
+            <option value="">Carregando vers&otilde;es...</option>
+          </select>
+        </label>
+        <label class="checkline">
+          <input id="instance-snapshots" type="checkbox" />
+          <span>Mostrar snapshots e vers&otilde;es hist&oacute;ricas</span>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Mod Loader</span>
+          <div id="instance-loaders" class="instance-loaders" role="radiogroup" aria-label="Mod loader">
+            <button type="button" class="loader-chip active" data-loader="vanilla">Vanilla</button>
+            <button type="button" class="loader-chip" data-loader="fabric">Fabric</button>
+            <button type="button" class="loader-chip" data-loader="forge">Forge</button>
+            <button type="button" class="loader-chip" data-loader="neoforge">NeoForge</button>
+            <button type="button" class="loader-chip" data-loader="quilt">Quilt</button>
+          </div>
+        </div>
+
+        <label id="instance-loader-version-field" class="field hidden">
+          <span class="field-label">Vers&atilde;o do loader</span>
+          <select id="instance-loader-version" class="select">
+            <option value="">Recomendada</option>
+          </select>
+        </label>
+
+        <label class="checkline">
+          <input id="instance-launch-after" type="checkbox" />
+          <span>Iniciar depois de criar</span>
+        </label>
+
+        <div id="instance-create-status" class="muted tiny instance-create-status" aria-live="polite"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-cancel-instance" class="btn-secondary" type="button">Cancelar</button>
+        <button id="btn-create-instance" class="btn-primary" type="button">Criar inst&acirc;ncia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODS INSTALL MODAL -->
+  <div id="mods-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mods-modal-title">
+    <div class="modal-backdrop" data-close-mods></div>
+    <div class="modal-card mods-modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="mods-modal-title" class="modal-title">Instalar</h3>
+          <p id="mods-modal-sub" class="modal-sub">Escolha a inst&acirc;ncia e a vers&atilde;o.</p>
+        </div>
+        <button id="btn-close-mods" class="btn-secondary btn-small" type="button" aria-label="Fechar">Fechar</button>
+      </div>
+
+      <div class="mods-modal-body">
+        <div class="mods-modal-project">
+          <div id="mods-modal-icon" class="mods-avatar mods-avatar-lg" aria-hidden="true">?</div>
+          <div class="mods-modal-project-info">
+            <div id="mods-modal-name" class="mods-modal-name">Projeto</div>
+            <div id="mods-modal-author" class="muted small"></div>
+          </div>
+          <span id="mods-modal-type" class="badge">Mod</span>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Inst&acirc;ncia de destino</span>
+          <select id="mods-modal-instance" class="select"></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Vers&atilde;o compat&iacute;vel</span>
+          <select id="mods-modal-version" class="select">
+            <option value="">Carregando...</option>
+          </select>
+        </label>
+
+        <div id="mods-modal-info" class="mods-modal-info muted tiny"></div>
+        <div id="mods-modal-status" class="mods-modal-status muted tiny" aria-live="polite"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-cancel-mods" class="btn-secondary" type="button">Cancelar</button>
+        <button id="btn-install-mods" class="btn-primary" type="button" disabled>Instalar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKIN 3D MODAL -->
+  <div id="skin3d-modal" class="skin3d-modal hidden" aria-hidden="true">
+    <div class="skin3d-backdrop"></div>
+    <div class="skin3d-dialog" role="dialog" aria-modal="true" aria-label="Visualizador de skin 3D">
+      <div class="skin3d-dialog-header">
+        <div>
+          <div class="skin3d-dialog-title">Preview 3D</div>
+          <div id="skin3d-sub" class="skin3d-dialog-sub muted tiny">Visualiza&ccedil;&atilde;o da skin</div>
+        </div>
+        <div class="skin3d-dialog-actions">
+          <span id="skin3d-name" class="skin3d-name muted small"></span>
+            <span id="skin3d-mode" class="muted tiny"></span>
+          <button id="btn-skin3d-autorotate" class="btn-secondary btn-small" type="button">Girar</button>
+          <button id="btn-skin3d-reset" class="btn-secondary btn-small" type="button">Resetar</button>
+          <button id="btn-close-skin3d" class="btn-secondary btn-small" type="button">Fechar</button>
+        </div>
+      </div>
+      <div class="skin3d-dialog-body">
+        <canvas id="skin-3d-canvas-large" class="skin3d-modal-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
