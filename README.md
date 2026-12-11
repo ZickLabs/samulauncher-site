@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZickLabs/samulauncher/releases/download/v1.3.1/SamuLauncher-Setup-1.3.1.exe">
-    <img src="https://img.shields.io/badge/baixar-SamuLauncher%201.3.1-7ce22e?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar SamuLauncher 1.3.1">
+  <a href="https://github.com/ZickLabs/samulauncher/releases/download/v1.3.2/SamuLauncher-Setup-1.3.2.exe">
+    <img src="https://img.shields.io/badge/baixar-SamuLauncher%201.3.2-7ce22e?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar SamuLauncher 1.3.2">
   </a>
 </p>
 
@@ -19,7 +19,7 @@
   <a href="https://zicklabs.github.io/samulauncher-site/"><img src="https://img.shields.io/badge/site-oficial-7ce22e?style=flat-square" alt="Site oficial"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows 10 e 11">
   <img src="https://img.shields.io/badge/licen%C3%A7a-MIT-8b5cf6?style=flat-square" alt="Licença MIT">
-  <img src="https://img.shields.io/badge/vers%C3%A3o-1.3.1-4fbf12?style=flat-square" alt="Versão 1.3.1">
+  <img src="https://img.shields.io/badge/vers%C3%A3o-1.3.2-4fbf12?style=flat-square" alt="Versão 1.3.2">
 </p>
 
 ---
@@ -28,9 +28,9 @@
 
 | Versão | Plataforma | Tamanho | Formato |
 | --- | --- | --- | --- |
-| **1.3.1** | Windows 10 / 11 (64 bits) | 1,0 MB + ~79 MB na instalação | Instalador `.exe` |
+| **1.3.2** | Windows 10 / 11 (64 bits) | 1,0 MB + ~80 MB na instalação | Instalador `.exe` |
 
-**[Baixar o SamuLauncher 1.3.1](https://github.com/ZickLabs/samulauncher/releases/download/v1.3.1/SamuLauncher-Setup-1.3.1.exe)** · [Site oficial](https://zicklabs.github.io/samulauncher-site/) · [Todas as versões](https://github.com/ZickLabs/samulauncher/releases)
+**[Baixar o SamuLauncher 1.3.2](https://github.com/ZickLabs/samulauncher/releases/download/v1.3.2/SamuLauncher-Setup-1.3.2.exe)** · [Site oficial](https://zicklabs.github.io/samulauncher-site/) · [Todas as versões](https://github.com/ZickLabs/samulauncher/releases)
 
 ---
 
@@ -47,6 +47,7 @@ cuida do resto — inclusive de baixar o Java e o Minecraft base na primeira vez
 - 🔗 **Dependências automáticas** — ao instalar um mod, o launcher baixa junto o que ele precisa
 - 🗂️ **Instâncias separadas** — cada versão tem seus próprios saves, mods e configurações
 - 🎨 **Skins com preview 3D** e skins locais por perfil
+- 💬 **Discord Rich Presence** — mostre "Jogando SamuLauncher" no seu perfil, com a aba atual e a instância em jogo
 - ☕ **Java automático** — o launcher detecta e instala o Java certo quando necessário
 - ⚙️ **RAM, resolução e argumentos do Java** com valores recomendados para o seu PC
 - ✨ **Interface renovada** — tela inicial repensada, acesso rápido, fundo atmosférico e seis temas
@@ -56,8 +57,8 @@ cuida do resto — inclusive de baixar o Java e o Minecraft base na primeira vez
 
 ## 🚀 Como instalar
 
-1. Clique em **[Baixar o SamuLauncher 1.3.1](https://github.com/ZickLabs/samulauncher/releases/download/v1.3.1/SamuLauncher-Setup-1.3.1.exe)**.
-2. Abra o arquivo `SamuLauncher-Setup-1.3.1.exe`. O Setup baixa o pacote do app (~79 MB) do GitHub durante a instalação — mantenha a internet ativa.
+1. Clique em **[Baixar o SamuLauncher 1.3.2](https://github.com/ZickLabs/samulauncher/releases/download/v1.3.2/SamuLauncher-Setup-1.3.2.exe)**.
+2. Abra o arquivo `SamuLauncher-Setup-1.3.2.exe`. O Setup baixa o pacote do app (~80 MB) do GitHub durante a instalação — mantenha a internet ativa.
 3. Siga as instruções do instalador (você pode escolher a pasta).
 4. Abra o **SamuLauncher**, escolha seu nick na aba **Contas** e selecione a versão na aba **Instâncias**.
 
@@ -76,13 +77,13 @@ Quer ter certeza de que o arquivo está intacto? Confira o SHA-256 abaixo.
 No PowerShell, na pasta em que o instalador foi salvo:
 
 ```powershell
-Get-FileHash .\SamuLauncher-Setup-1.3.1.exe -Algorithm SHA256
+Get-FileHash .\SamuLauncher-Setup-1.3.2.exe -Algorithm SHA256
 ```
 
 O resultado deve ser exatamente:
 
 ```text
-B1369240111CB48B7646A6435E2C96035143AAD2AD9DA2E929CFB4F882A91DDD
+B8CA9F4D770BBF8BB6099B4B8710F1EA350CEB4F62F4A55714F4C37955E0E59F
 ```
 
 Se o hash for diferente, apague o arquivo e baixe novamente.
@@ -106,13 +107,18 @@ Se o hash for diferente, apague o arquivo e baixe novamente.
 </details>
 
 <details>
+<summary><strong>O SamuLauncher aparece no meu Discord?</strong></summary>
+<p>Sim. Na primeira abertura o launcher pergunta se você quer conectar o Discord. Com a integração ativa, seu perfil mostra <strong>Jogando SamuLauncher</strong>, a aba atual e, durante o jogo, a versão e a instância. É preciso ter o Discord Desktop aberto; você pode desligar em <strong>Configurações → Discord</strong>.</p>
+</details>
+
+<details>
 <summary><strong>Preciso ter o Minecraft instalado?</strong></summary>
 <p>Não. Na primeira execução o launcher baixa os arquivos base do jogo para a versão escolhida.</p>
 </details>
 
 <details>
 <summary><strong>O jogo vem no instalador?</strong></summary>
-<p>Não. O instalador contém apenas o launcher. O Minecraft é baixado pelo próprio programa.</p>
+<p>Não. O Setup instala apenas o launcher (baixando o pacote do app do GitHub); o Minecraft é baixado pelo próprio programa.</p>
 </details>
 
 <details>
