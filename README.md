@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZickLabs/samulauncher-site/releases/download/v1.1.1/SamuLauncher-Setup-1.1.1.exe">
-    <img src="https://img.shields.io/badge/baixar-SamuLauncher%201.1.1-7ce22e?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar SamuLauncher 1.1.1">
+  <a href="https://github.com/ZickLabs/samulauncher/releases/download/v1.2.0/SamuLauncher-Setup-1.2.0.exe">
+    <img src="https://img.shields.io/badge/baixar-SamuLauncher%201.2.0-7ce22e?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar SamuLauncher 1.2.0">
   </a>
 </p>
 
@@ -19,7 +19,7 @@
   <a href="https://zicklabs.github.io/samulauncher-site/"><img src="https://img.shields.io/badge/site-oficial-7ce22e?style=flat-square" alt="Site oficial"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows 10 e 11">
   <img src="https://img.shields.io/badge/licen%C3%A7a-MIT-8b5cf6?style=flat-square" alt="Licença MIT">
-  <img src="https://img.shields.io/badge/vers%C3%A3o-1.1.1-4fbf12?style=flat-square" alt="Versão 1.1.1">
+  <img src="https://img.shields.io/badge/vers%C3%A3o-1.2.0-4fbf12?style=flat-square" alt="Versão 1.2.0">
 </p>
 
 ---
@@ -28,9 +28,9 @@
 
 | Versão | Plataforma | Tamanho | Formato |
 | --- | --- | --- | --- |
-| **1.1.1** | Windows 10 / 11 (64 bits) | 79,0 MB | Instalador `.exe` |
+| **1.2.0** | Windows 10 / 11 (64 bits) | 80,1 MB | Instalador `.exe` |
 
-**[Baixar o SamuLauncher 1.1.1](https://github.com/ZickLabs/samulauncher-site/releases/download/v1.1.1/SamuLauncher-Setup-1.1.1.exe)** · [Site oficial](https://zicklabs.github.io/samulauncher-site/) · [Todas as versões](https://github.com/ZickLabs/samulauncher-site/releases)
+**[Baixar o SamuLauncher 1.2.0](https://github.com/ZickLabs/samulauncher/releases/download/v1.2.0/SamuLauncher-Setup-1.2.0.exe)** · [Site oficial](https://zicklabs.github.io/samulauncher-site/) · [Todas as versões](https://github.com/ZickLabs/samulauncher/releases)
 
 ---
 
@@ -44,18 +44,20 @@ cuida do resto — inclusive de baixar o Java e o Minecraft base na primeira vez
 
 - 🧩 **Quatro loaders** — Fabric, Forge, NeoForge e Quilt na mesma instalação
 - 📦 **Mods, modpacks, resource packs e shaders** direto do **Modrinth** e do **CurseForge**
+- 🔗 **Dependências automáticas** — ao instalar um mod, o launcher baixa junto o que ele precisa
 - 🗂️ **Instâncias separadas** — cada versão tem seus próprios saves, mods e configurações
 - 🎨 **Skins com preview 3D** e skins locais por perfil
 - ☕ **Java automático** — o launcher detecta e instala o Java certo quando necessário
 - ⚙️ **RAM, resolução e argumentos do Java** com valores recomendados para o seu PC
-- 🌈 **Seis temas** de interface para deixar do seu jeito
+- ✨ **Interface renovada** — fundo aurora animado, 24 ícones de instância e seis temas
+- 🔄 **Atualização automática** — o launcher se atualiza sozinho ao abrir
 - 🖥️ **Console integrado** para acompanhar downloads e entender qualquer erro
 - 🌐 **Entrar direto em um servidor** pelo campo opcional na tela inicial
 
 ## 🚀 Como instalar
 
-1. Clique em **[Baixar o SamuLauncher 1.1.1](https://github.com/ZickLabs/samulauncher-site/releases/download/v1.1.1/SamuLauncher-Setup-1.1.1.exe)**.
-2. Abra o arquivo `SamuLauncher-Setup-1.1.1.exe`.
+1. Clique em **[Baixar o SamuLauncher 1.2.0](https://github.com/ZickLabs/samulauncher/releases/download/v1.2.0/SamuLauncher-Setup-1.2.0.exe)**.
+2. Abra o arquivo `SamuLauncher-Setup-1.2.0.exe`.
 3. Siga as instruções do instalador (você pode escolher a pasta).
 4. Abra o **SamuLauncher**, escolha seu nick na aba **Contas** e selecione a versão na aba **Instâncias**.
 
@@ -75,13 +77,13 @@ Quer ter certeza de que o arquivo está intacto? Confira o SHA-256 abaixo.
 No PowerShell, na pasta em que o instalador foi salvo:
 
 ```powershell
-Get-FileHash .\SamuLauncher-Setup-1.1.1.exe -Algorithm SHA256
+Get-FileHash .\SamuLauncher-Setup-1.2.0.exe -Algorithm SHA256
 ```
 
 O resultado deve ser exatamente:
 
 ```text
-F98B2D26C8CBE73B6FF252264743AE250B0C8725CEDD940A66FDDBDE0F90A841
+50D72BDB9BB9A3790CD62269DE91FFFAC7AD3B37EF01D44742D3938DFCC04501
 ```
 
 Se o hash for diferente, apague o arquivo e baixe novamente.
@@ -136,20 +138,21 @@ Se o hash for diferente, apague o arquivo e baixe novamente.
 
 ## 🧑‍💻 Código-fonte
 
-O código do launcher é aberto e está em [`source/`](source/) — Electron com
-HTML, CSS e JavaScript puros, sem dependências de runtime. Licença **MIT**.
+O código do launcher é aberto e fica no repositório
+[**ZickLabs/samulauncher**](https://github.com/ZickLabs/samulauncher). Licença **MIT**.
 
 ```powershell
-cd source
+git clone https://github.com/ZickLabs/samulauncher.git
+cd samulauncher
 npm install
 npm start
 ```
 
-Para gerar o instalador: `npm run dist`. Mais detalhes em [`source/README.md`](source/README.md).
+Para gerar o instalador: `npm run dist`. O instalador sai em `dist/`.
 
 ## 💬 Suporte
 
-Encontrou um problema ou tem uma sugestão? [Abra uma issue](https://github.com/ZickLabs/samulauncher-site/issues).
+Encontrou um problema ou tem uma sugestão? [Abra uma issue](https://github.com/ZickLabs/samulauncher/issues).
 
 ---
 
