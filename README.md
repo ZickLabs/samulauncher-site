@@ -83,7 +83,7 @@ Get-FileHash .\SamuLauncher-Setup-1.2.0.exe -Algorithm SHA256
 O resultado deve ser exatamente:
 
 ```text
-FD36051BF49F8E856535E0BDE42E5FFD886C0AD3A231C4544B2EC0577F73C5FD
+A60B7B56C3A1260E10E777BAB997230896317B7AA14296F9E194EA53F247AA6F
 ```
 
 Se o hash for diferente, apague o arquivo e baixe novamente.
