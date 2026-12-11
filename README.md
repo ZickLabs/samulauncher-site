@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZickLabs/samulauncher/releases/download/v1.3.0/SamuLauncher-Setup-1.3.0.exe">
-    <img src="https://img.shields.io/badge/baixar-SamuLauncher%201.3.0-7ce22e?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar SamuLauncher 1.3.0">
+  <a href="https://github.com/ZickLabs/samulauncher/releases/download/v1.3.1/SamuLauncher-Setup-1.3.1.exe">
+    <img src="https://img.shields.io/badge/baixar-SamuLauncher%201.3.1-7ce22e?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar SamuLauncher 1.3.1">
   </a>
 </p>
 
@@ -19,7 +19,7 @@
   <a href="https://zicklabs.github.io/samulauncher-site/"><img src="https://img.shields.io/badge/site-oficial-7ce22e?style=flat-square" alt="Site oficial"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows 10 e 11">
   <img src="https://img.shields.io/badge/licen%C3%A7a-MIT-8b5cf6?style=flat-square" alt="Licença MIT">
-  <img src="https://img.shields.io/badge/vers%C3%A3o-1.3.0-4fbf12?style=flat-square" alt="Versão 1.3.0">
+  <img src="https://img.shields.io/badge/vers%C3%A3o-1.3.1-4fbf12?style=flat-square" alt="Versão 1.3.1">
 </p>
 
 ---
@@ -28,9 +28,9 @@
 
 | Versão | Plataforma | Tamanho | Formato |
 | --- | --- | --- | --- |
-| **1.3.0** | Windows 10 / 11 (64 bits) | 80,1 MB | Instalador `.exe` |
+| **1.3.1** | Windows 10 / 11 (64 bits) | 1,0 MB + ~79 MB na instalação | Instalador `.exe` |
 
-**[Baixar o SamuLauncher 1.3.0](https://github.com/ZickLabs/samulauncher/releases/download/v1.3.0/SamuLauncher-Setup-1.3.0.exe)** · [Site oficial](https://zicklabs.github.io/samulauncher-site/) · [Todas as versões](https://github.com/ZickLabs/samulauncher/releases)
+**[Baixar o SamuLauncher 1.3.1](https://github.com/ZickLabs/samulauncher/releases/download/v1.3.1/SamuLauncher-Setup-1.3.1.exe)** · [Site oficial](https://zicklabs.github.io/samulauncher-site/) · [Todas as versões](https://github.com/ZickLabs/samulauncher/releases)
 
 ---
 
@@ -56,13 +56,12 @@ cuida do resto — inclusive de baixar o Java e o Minecraft base na primeira vez
 
 ## 🚀 Como instalar
 
-1. Clique em **[Baixar o SamuLauncher 1.3.0](https://github.com/ZickLabs/samulauncher/releases/download/v1.3.0/SamuLauncher-Setup-1.3.0.exe)**.
-2. Abra o arquivo `SamuLauncher-Setup-1.3.0.exe`.
+1. Clique em **[Baixar o SamuLauncher 1.3.1](https://github.com/ZickLabs/samulauncher/releases/download/v1.3.1/SamuLauncher-Setup-1.3.1.exe)**.
+2. Abra o arquivo `SamuLauncher-Setup-1.3.1.exe`. O Setup baixa o pacote do app (~79 MB) do GitHub durante a instalação — mantenha a internet ativa.
 3. Siga as instruções do instalador (você pode escolher a pasta).
 4. Abra o **SamuLauncher**, escolha seu nick na aba **Contas** e selecione a versão na aba **Instâncias**.
 
-Na primeira vez, o launcher baixa o Minecraft base e o Java necessário — é só
-aguardar e clicar em **JOGAR**.
+Na instalação, o Setup baixa o pacote do app. Na primeira vez que você jogar, o launcher baixa o Minecraft base e o Java necessário — é só aguardar e clicar em **JOGAR**.
 
 ### 🛡️ O Windows mostrou um aviso. É normal?
 
@@ -77,13 +76,13 @@ Quer ter certeza de que o arquivo está intacto? Confira o SHA-256 abaixo.
 No PowerShell, na pasta em que o instalador foi salvo:
 
 ```powershell
-Get-FileHash .\SamuLauncher-Setup-1.3.0.exe -Algorithm SHA256
+Get-FileHash .\SamuLauncher-Setup-1.3.1.exe -Algorithm SHA256
 ```
 
 O resultado deve ser exatamente:
 
 ```text
-3F037928AD0DB6FDE0E6BC72FA540FC1E73DA202DDB3F3336B53AD4968F4E695
+B1369240111CB48B7646A6435E2C96035143AAD2AD9DA2E929CFB4F882A91DDD
 ```
 
 Se o hash for diferente, apague o arquivo e baixe novamente.
@@ -91,7 +90,7 @@ Se o hash for diferente, apague o arquivo e baixe novamente.
 ## 💻 Requisitos
 
 - Windows 10 ou 11, 64 bits
-- Conexão com a internet
+- Conexão com a internet (para baixar o pacote do app na instalação e o jogo na primeira vez)
 - Espaço em disco suficiente para o launcher, o jogo e os mods que você instalar
 
 ## ❓ Perguntas frequentes
